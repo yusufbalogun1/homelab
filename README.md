@@ -17,8 +17,8 @@ A small, fully automated platform lab built step by step and rebuildable from co
 | 1 | Ansible automation | Done |
 | 2 | k3s cluster | Done |
 | 3 | Demo services behind Kong | Done |
-| 4 | Prometheus and Grafana | Next |
-| 5 | Azure extension | Planned |
+| 4 | Prometheus and Grafana | Done |
+| 5 | Azure extension | Next |
 
 ## Docs
 
@@ -26,3 +26,5 @@ A small, fully automated platform lab built step by step and rebuildable from co
 - [Phase 1: Automation](docs/phase-1-automation.md)
 - [Phase 2: Cluster](docs/phase-2-cluster.md)
 - [Phase 3: API gateway](docs/phase-3-gateway.md)
+- [Phase 4: Observability](docs/phase-4-observability.md)
+- [Incident 001: orders scaled to zero](docs/incident-001-orders-scaled-to-zero.md)

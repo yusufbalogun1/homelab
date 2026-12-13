@@ -4,3 +4,4 @@
   roles:
     - kong
     - demo_apps
+    - monitoring

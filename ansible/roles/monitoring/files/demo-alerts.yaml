@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: demo-alerts
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: demo.rules
+      rules:
+        - alert: DemoServiceDown
+          expr: kube_deployment_status_replicas_available{namespace="demo"} == 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: A demo service has no available pods
+            description: Kong will return 503 for this route until pods are available again.

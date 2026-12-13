@@ -24,6 +24,13 @@ spec:
           args: ["--name", "orders"]
           ports:
             - containerPort: 80
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -46,6 +53,13 @@ spec:
           args: ["--name", "payments"]
           ports:
             - containerPort: 80
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
 ---
 apiVersion: v1
 kind: Service
