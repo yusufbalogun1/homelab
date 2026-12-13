@@ -1,0 +1,6 @@
+- name: Platform services on the k3s cluster
+  hosts: k3s
+  become: true
+  roles:
+    - kong
+    - demo_apps

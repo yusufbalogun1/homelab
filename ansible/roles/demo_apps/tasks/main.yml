@@ -1,0 +1,8 @@
+- name: Deploy demo services, Kong plugins and consumer
+  ansible.builtin.template:
+    src: demo-apps.yaml.j2
+    dest: /var/lib/rancher/k3s/server/manifests/demo-apps.yaml
+    owner: root
+    group: root
+    mode: "0600"
+  when: inventory_hostname in groups['k3s_server']

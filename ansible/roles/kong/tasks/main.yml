@@ -1,0 +1,33 @@
+- name: Open Kong proxy NodePort in firewalld
+  ansible.posix.firewalld:
+    port: 30080/tcp
+    state: enabled
+    permanent: true
+    immediate: true
+
+- name: Deploy Kong via the k3s Helm controller
+  ansible.builtin.copy:
+    dest: /var/lib/rancher/k3s/server/manifests/kong.yaml
+    owner: root
+    group: root
+    mode: "0600"
+    content: |
+      apiVersion: helm.cattle.io/v1
+      kind: HelmChart
+      metadata:
+        name: kong
+        namespace: kube-system
+      spec:
+        repo: https://charts.konghq.com
+        chart: ingress
+        targetNamespace: kong
+        createNamespace: true
+        valuesContent: |-
+          gateway:
+            proxy:
+              type: NodePort
+              http:
+                nodePort: 30080
+              tls:
+                enabled: false
+  when: inventory_hostname in groups['k3s_server']
